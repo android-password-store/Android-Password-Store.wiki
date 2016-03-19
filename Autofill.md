@@ -1,5 +1,3 @@
-## Autofill
-
 This app can fill password fields in native apps, Google Chrome, and WebViews. When you tap on a password field a dialog will pop up offering to fill the field for you. To enable this feature, find the 'Autofill' section in the settings and turn on the accessibility service.
 
 Under 'App and website settings' you can assign different behaviors for each installed app or website (added with the fab):
