@@ -38,4 +38,11 @@ Under 'App and website settings' you can assign different behaviors for each ins
 
 **Never match** - never show the autofill dialog in this app/website
 
+### Known quirks
+
+* Accessibility services like this can't be enabled alongside apps like Lux. https://github.com/zeapo/Android-Password-Store/issues/171
+
+* Enabling accessibility services will disable 'screen-lock to enhance data encryption'. You can re-enable it. https://github.com/zeapo/Android-Password-Store/issues/166
+
+
 
