@@ -1,14 +1,10 @@
 This is a walkthrough of the options you will be presented with the first time you start the app. All of these options can be changed later in the settings.
 
-### Use local directory
-**note**: old version was **Create new**
+- **Use local directory** _(was named **Create new** in previous versions)_:
+  Use this option to create a new password store on your phone or to use an existing one that was already synchronised.
 
-Use this option to create a new password store on your phone or to use an existing one that was already synchronised.
-
-### Clone from server
-**note**: old version was **Clone existing**
-
-Use this option to clone a store from a remote server
+- **Clone from server** _(was named **Clone existing** in previous verions)_: 
+  Use this option to clone a store from a remote server
 
 Regardless of which of the above you pick you will be asked for the repository location:
 
