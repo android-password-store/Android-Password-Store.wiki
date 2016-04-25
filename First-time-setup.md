@@ -1,12 +1,16 @@
 This is a walkthrough of the options you will be presented with the first time you start the app. All of these options can be changed later in the settings.
 
-**Create new** – select this if you do not already use pass or do not have your password store synchronized with git
+### Use local directory
+**note**: old version was **Create new**
+Use this option to create a new password store on your phone or to use an existing one that was already synchronised.
 
-**Clone existing** – if your password store is synchronized with git you can clone it 
+### Clone from server
+**note**: old version was **Clone existing**
+Use this option to clone a store from a remote server
 
 Regardless of which of the above you pick you will be asked for the repository location:
 
-**SD-card** – put the password store in a folder you specify. You should select this if you use something like bittorrent sync or syncthing to keep a particular folder on your device synchronized
+**SD-card** – put the password store in a folder you specify. You should select this if you use a third-party git client or any file synchronisation software (e.g. Google Drive, Dropbox, bittorrent sync, syncthing... etc) to keep a particular folder on your device synchronised.
 
 **Hidden (preferred)** – put the password store in the app’s private folder located on your device’s internal storage http://developer.android.com/guide/topics/data/data-storage.html#filesInternal. This folder is not viewable unless you are rooted
 
