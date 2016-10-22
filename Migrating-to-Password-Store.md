@@ -1,10 +1,12 @@
-# STOP!
-I'm working on this as you look at it. You might want to come back later.
-
 # Migrating to Password Store
+
 ## A few things of note first.
+* This is best done to a fresh install of Password Store to prevent conflicts. If you've already got some passwords saved in Password Store, back them up somehow, then uninstall & reinstall the Password Store app. Choose to overwrite previous Password Store "databases" if you get such a pop up. See this [bug report](https://github.com/zeapo/Android-Password-Store/issues/200).
 * Password Store is an Android app designed to be compatible with [pass](https://www.passwordstore.org/) "the standard unix password manager". That is, one could call it an Android implementation of pass. That requires maintaining compatibility with pass to be a top priority. For that reason much of pass' documentation will apply, ie file structure & storage conventions.
-* Password Store, and pass for that matter, are created in the unix philosophy of "Make each program do one thing well. To do a new job, build afresh rather than complicate old programs by adding new 'features'." This means that conversion between two password managers isn't in the scope of the project. But it can be done, and due to pass' simplified storage convention, it can be done easily. You just do it with something else, with scripts found in the pass project git repo.
+* Password Store, and pass for that matter, are created in the unix philosophy of ```"Make each program do one thing well. To do a new job, build afresh rather than complicate old programs by adding new 'features'."``` This means that conversion between two password managers isn't in the scope of either project. But it can be done, and due to pass' simplified storage convention, it can be done easily. You just do it with something else, with scripts found in the pass project's git repo.
+
+## Get on with it!
+To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. Then you're going to copy (or sync) that data over to your Android device. You can find the documentation for this on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
 
 ## What password managers can I migrate from?
 pass' storage convention is stupid simple. So, with a bit of thought & scripting knowledge, probably anything you can export your data from. That said, pass provides scripts to convert the following password manager's data:
@@ -31,7 +33,7 @@ pass' storage convention is stupid simple. So, with a bit of thought & scripting
     - Conversion notes: There are three scripts, select the right one from below.
         * [keepass2csv2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepass2csv2pass.py): KeePassX 2+ on Mac allows export to CSV. The CSV contains the following headers:  "Group","Title","Username","Password","URL","Notes" 
         * [keepass2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepass2pass.py): For XML export from KeyPass
-        * [keepassx2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepassx2pass.py): For XML export from KeyPassX [(homepage)](https://www.keepassx.org/).
+        * [keepassx2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepassx2pass.py): For XML export from KeyPassX ([homepage](https://www.keepassx.org/)).
 * KWallet
     - Homepage: https://utils.kde.org/projects/kwalletmanager/
     - Exporting: https://docs.kde.org/stable5/en/kdeutils/kwallet5/kwalletmanager5.html#idp70280384
@@ -57,18 +59,22 @@ pass' storage convention is stupid simple. So, with a bit of thought & scripting
     - Exporting: Save roboform print lists (like File > Print lists > Logins) to ~/roboform_print_lists.
     - Conversion notes: Run import: ./roboform2pass.rb ~/roboform_print_lists
 
-## Get on with it!
-To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. Then you're going to copy (or sync) that data over to your Android device. You can find the documentation for this on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
-
 ### Outline of work flow
 1. Prep a computer
-    - Either install [pass](https://www.passwordstore.org/), and ensure you get the conversion scripts
-    - OR Grab the conversion scripts from pass' [git repo](https://git.zx2c4.com/password-store/tree/) [(script dir)](https://git.zx2c4.com/password-store/tree/contrib/importers/).
-    - You've got pgp/gpg right? That's what pass uses to keep your passwords safe. Here's a great [*nix reference](http://wooledge.org/~greg/crypto/node41.html) & a [windows reference](http://www.glump.net/howto/cryptography/practical-introduction-to-gnu-privacy-guard-in-windows). The authoritative documentation for gpg can be found [here](https://gnupg.org/documentation/index.html).
-        * Yes, that's all a bit overwhelming at first. Heck, it can be overwhelming to people that have been using gpg for a while. But it's honestly not hard. Just slog through it up to the point that you have a public & private key pair. Then either keep reading so you can see how to export them, or google for that knowledge.
-2. Either locate where your current password manager is storing its data, or export the data from your current password manager. How you do that is specific to your password manager. See the above list of "supported" password managers for useful notes.
+    - Install pass. See: https://www.passwordstore.org/
+    - Initialize pass. See https://www.passwordstore.org/
+        * Pass uses gpg2 to encrypt your passwords. You might want to take some time to get that setup BEFORE you initialize pass. Here's a great [*nix reference](http://wooledge.org/~greg/crypto/node41.html) & a [windows reference](http://www.glump.net/howto/cryptography/practical-introduction-to-gnu-privacy-guard-in-windows). The authoritative documentation for gpg can be found [here](https://gnupg.org/documentation/index.html).
+        * The important knowledge to gain from above is what a gpg key pair is, what the private & public keys are, how you should handle them, and how to export both. You'll need to move BOTH the public & private keys to your Android device. If you don't understand why, go back and read more or google more; this is important to understand. If it's too complicated feel encouraged to use a different password manager that provides less opportunity to put yourself in a risky situation. KeyPass2/KeyPassX, pwsafe, LastPass, and many more are all good options.
+2. Export your passwords from your current password manager.
+    - How you do that is specific to your password manager. See the above list of "supported" password managers for useful notes.
 3. Find out where the conversions scripts are located.
     - ```/usr/share/pass/importers``` is likely
     - ```sudo find / -iname "*pass2pass*"```
     - More fancy for Bash: ```find "`dirname $(sudo find / -iname '*pass2pass*' -print -quit)`"```
-4. Run the correct conversion script
+    - If you can't find the conversion scripts then either your pass installation didn't include them, or you didn't instruct it to include them. No worries, you can grab the one you want from pass' git repo [here](https://git.zx2c4.com/password-store/tree/contrib/importers/).
+4. Run the correct conversion script on the exported file.
+    - Example: ```/usr/share/pass/importers/lastpass2pass.rb ~/garbage/lastpassexport.csv```
+5. Move your private & public gpg keys to your Android device, have the [OpenKeychain](https://play.google.com/store/apps/details?id=org.sufficientlysecure.keychain) app import them.
+6. Do ONE of the below
+    - Preferably you'll use git to keep Password Store in sync with you computer's pass' password store. Git is integrated into both pass & Password Store, and provides version control (The password change didn't stick? Well [expletive deleted] what _was_ the password, I already saved the new one!). Follow Password Store's [First Time Setup](https://github.com/zeapo/Android-Password-Store/wiki/First-time-setup) instructions for Cloning.
+    - Otherwise, copy the password store from your computer to your device. On your computer it's located by default in ```~/.password-store/```. Put it somewhere on your device. Point Password Store to that location.
