@@ -58,12 +58,17 @@ pass' storage convention is stupid simple. So, with a bit of thought & scripting
     - Conversion notes: Run import: ./roboform2pass.rb ~/roboform_print_lists
 
 ## Get on with it!
-To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. All the documentation on how to migrate to Password Store, or pass, already exists. You can find it on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
+To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. Then you're going to copy (or sync) that data over to your Android device. You can find the documentation for this on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
 
-## Outline of work flow
+### Outline of work flow
 1. Prep a computer
     - Either install [pass](https://www.passwordstore.org/), and ensure you get the conversion scripts
     - OR Grab the conversion scripts from pass' [git repo](https://git.zx2c4.com/password-store/tree/) [(script dir)](https://git.zx2c4.com/password-store/tree/contrib/importers/).
     - You've got pgp/gpg right? That's what pass uses to keep your passwords safe. Here's a great [*nix reference](http://wooledge.org/~greg/crypto/node41.html) & a [windows reference](http://www.glump.net/howto/cryptography/practical-introduction-to-gnu-privacy-guard-in-windows). The authoritative documentation for gpg can be found [here](https://gnupg.org/documentation/index.html).
         * Yes, that's all a bit overwhelming at first. Heck, it can be overwhelming to people that have been using gpg for a while. But it's honestly not hard. Just slog through it up to the point that you have a public & private key pair. Then either keep reading so you can see how to export them, or google for that knowledge.
-2. Either locate where your current password manager is storing its data, or export the data from your current password manager. How you do that is specific to your password manager. Here's a good 
+2. Either locate where your current password manager is storing its data, or export the data from your current password manager. How you do that is specific to your password manager. See the above list of "supported" password managers for useful notes.
+3. Find out where the conversions scripts are located.
+    - ```/usr/share/pass/importers``` is likely
+    - ```sudo find / -iname "*pass2pass*"```
+    - More fancy for Bash: ```find "`dirname $(sudo find / -iname '*pass2pass*' -print -quit)`"```
+4. Run the correct conversion script
