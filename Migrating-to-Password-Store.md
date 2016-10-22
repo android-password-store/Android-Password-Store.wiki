@@ -8,24 +8,24 @@ I'm working on this as you look at it. You might want to come back later.
 
 ## What password managers can I migrate from?
 pass' storage convention is stupid simple. So, with a bit of thought & scripting knowledge, probably anything you can export your data from. That said, pass provides scripts to convert the following password manager's data:
-* 1 Password
-* FPM
-* kedpm
-* keypass2
-* kwallet
-* lastpass
-* password-exporter
-* pwsafe
-* revelation
-* roboform
+* 1Password [homepage](https://1password.com/) [exporting](https://support.1password.com/export/)
+* FPM [homepage](http://fpm.sourceforge.net/) ¿FPM2? [homepage](http://als.regnet.cz/fpm2/)
+* KedPM [homepage](http://kedpm.sourceforge.net/) exporting [KedPM's README](http://kedpm.sourceforge.net/README.html) & [this random note](https://sourceforge.net/p/kedpm/discussion/298813/thread/d4de2aaf/?limit=25#2b29)
+* KeyPass2 [homepage](http://keepass.info/) [exporting](http://keepass.info/help/base/importexport.html)
+* KWallet [homepage](https://utils.kde.org/projects/kwalletmanager/) [exporting](https://docs.kde.org/stable5/en/kdeutils/kwallet5/kwalletmanager5.html#idp70280384)
+* LastPass [homepage](https://lastpass.com/) [exporting](https://lastpass.com/support.php?cmd=showfaq&id=1206)
+* password-exporter [homepage](https://addons.mozilla.org/en-US/firefox/addon/password-exporter/)
+* pwsafe [homepage](https://pwsafe.org/) [exporting](https://en.wikipedia.org/wiki/Password_Safe#Import_and_export)
+* revelation [homepage](https://revelation.olasagasti.info/)
+* roboform [homepage](http://www.roboform.com/)
 
 ## Get on with it!
 To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. All the documentation on how to migrate to Password Store, or pass, already exists. You can find it on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
 
 ## Outline of work flow
 1. Prep a computer
-    - Either install [pass](https://www.passwordstore.org/), and ensure you get the conversion scripts, OR
-    - Grab the conversion scripts from pass' [git repo](https://git.zx2c4.com/password-store/tree/) [(script dir)](https://git.zx2c4.com/password-store/tree/contrib/importers/).
+    - Either install [pass](https://www.passwordstore.org/), and ensure you get the conversion scripts
+    - OR Grab the conversion scripts from pass' [git repo](https://git.zx2c4.com/password-store/tree/) [(script dir)](https://git.zx2c4.com/password-store/tree/contrib/importers/).
     - You've got pgp/gpg right? That's what pass uses to keep your passwords safe. Here's a great [*nix reference](http://wooledge.org/~greg/crypto/node41.html) & a [windows reference](http://www.glump.net/howto/cryptography/practical-introduction-to-gnu-privacy-guard-in-windows). The authoritative documentation for gpg can be found [here](https://gnupg.org/documentation/index.html).
         * Yes, that's all a bit overwhelming at first. Heck, it can be overwhelming to people that have been using gpg for a while. But it's honestly not hard. Just slog through it up to the point that you have a public & private key pair. Then either keep reading so you can see how to export them, or google for that knowledge.
 2. Either locate where your current password manager is storing its data, or export the data from your current password manager. How you do that is specific to your password manager. Here's a good 
