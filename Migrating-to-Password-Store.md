@@ -8,6 +8,26 @@
 ## Get on with it!
 To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. Then you're going to copy (or sync) that data over to your Android device. You can find the documentation for this on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
 
+### Outline of work flow
+1. Prep a computer
+    - Install pass. See: https://www.passwordstore.org/
+    - Initialize pass. See https://www.passwordstore.org/
+        * Pass uses gpg2 to encrypt your passwords. You might want to take some time to get that setup BEFORE you initialize pass. Here's a great [*nix reference](http://wooledge.org/~greg/crypto/node41.html) & a [windows reference](http://www.glump.net/howto/cryptography/practical-introduction-to-gnu-privacy-guard-in-windows). The authoritative documentation for gpg can be found [here](https://gnupg.org/documentation/index.html).
+        * The important knowledge to gain from above is what a gpg key pair is, what the private & public keys are, how you should handle them, and how to export both. You'll need to move BOTH the public & private keys to your Android device. If you don't understand why, go back and read more or google more; this is important to understand. If it's too complicated feel encouraged to use a different password manager that provides less opportunity to put yourself in a risky situation. KeyPass2/KeyPassX, pwsafe, LastPass, and many more are all good options.
+2. Export your passwords from your current password manager.
+    - How you do that is specific to your password manager. See the below list of "supported" password managers for useful notes.
+3. Find out where the conversions scripts are located.
+    - ```/usr/share/pass/importers``` is likely
+    - ```sudo find / -iname "*pass2pass*"```
+    - More fancy for Bash: ```find "`dirname $(sudo find / -iname '*pass2pass*' -print -quit)`"```
+    - If you can't find the conversion scripts then either your pass installation didn't include them, or you didn't instruct it to include them. No worries, you can grab the one you want from pass' git repo [here](https://git.zx2c4.com/password-store/tree/contrib/importers/).
+4. Run the correct conversion script on the exported file.
+    - Example: ```/usr/share/pass/importers/lastpass2pass.rb ~/garbage/lastpassexport.csv```
+5. Move your private & public gpg keys to your Android device, have the [OpenKeychain](https://play.google.com/store/apps/details?id=org.sufficientlysecure.keychain) app import them.
+6. Do ONE of the below
+    - Preferably you'll use git to keep Password Store in sync with you computer's pass' password store. Git is integrated into both pass & Password Store, and provides version control (The password change didn't stick? Well [expletive deleted] what _was_ the password, I already saved the new one!). Follow Password Store's [First Time Setup](https://github.com/zeapo/Android-Password-Store/wiki/First-time-setup) instructions for Cloning.
+    - Otherwise, copy the password store from your computer to your device. On your computer it's located by default in ```~/.password-store/```. Put it somewhere on your device. Point Password Store to that location.
+
 ## What password managers can I migrate from?
 pass' storage convention is stupid simple. So, with a bit of thought & scripting knowledge, probably anything you can export your data from. That said, pass provides scripts to convert the following password manager's data:
 * 1Password
@@ -58,23 +78,3 @@ pass' storage convention is stupid simple. So, with a bit of thought & scripting
     - Homepage: http://www.roboform.com/
     - Exporting: Save roboform print lists (like File > Print lists > Logins) to ~/roboform_print_lists.
     - Conversion notes: Run import: ./roboform2pass.rb ~/roboform_print_lists
-
-### Outline of work flow
-1. Prep a computer
-    - Install pass. See: https://www.passwordstore.org/
-    - Initialize pass. See https://www.passwordstore.org/
-        * Pass uses gpg2 to encrypt your passwords. You might want to take some time to get that setup BEFORE you initialize pass. Here's a great [*nix reference](http://wooledge.org/~greg/crypto/node41.html) & a [windows reference](http://www.glump.net/howto/cryptography/practical-introduction-to-gnu-privacy-guard-in-windows). The authoritative documentation for gpg can be found [here](https://gnupg.org/documentation/index.html).
-        * The important knowledge to gain from above is what a gpg key pair is, what the private & public keys are, how you should handle them, and how to export both. You'll need to move BOTH the public & private keys to your Android device. If you don't understand why, go back and read more or google more; this is important to understand. If it's too complicated feel encouraged to use a different password manager that provides less opportunity to put yourself in a risky situation. KeyPass2/KeyPassX, pwsafe, LastPass, and many more are all good options.
-2. Export your passwords from your current password manager.
-    - How you do that is specific to your password manager. See the above list of "supported" password managers for useful notes.
-3. Find out where the conversions scripts are located.
-    - ```/usr/share/pass/importers``` is likely
-    - ```sudo find / -iname "*pass2pass*"```
-    - More fancy for Bash: ```find "`dirname $(sudo find / -iname '*pass2pass*' -print -quit)`"```
-    - If you can't find the conversion scripts then either your pass installation didn't include them, or you didn't instruct it to include them. No worries, you can grab the one you want from pass' git repo [here](https://git.zx2c4.com/password-store/tree/contrib/importers/).
-4. Run the correct conversion script on the exported file.
-    - Example: ```/usr/share/pass/importers/lastpass2pass.rb ~/garbage/lastpassexport.csv```
-5. Move your private & public gpg keys to your Android device, have the [OpenKeychain](https://play.google.com/store/apps/details?id=org.sufficientlysecure.keychain) app import them.
-6. Do ONE of the below
-    - Preferably you'll use git to keep Password Store in sync with you computer's pass' password store. Git is integrated into both pass & Password Store, and provides version control (The password change didn't stick? Well [expletive deleted] what _was_ the password, I already saved the new one!). Follow Password Store's [First Time Setup](https://github.com/zeapo/Android-Password-Store/wiki/First-time-setup) instructions for Cloning.
-    - Otherwise, copy the password store from your computer to your device. On your computer it's located by default in ```~/.password-store/```. Put it somewhere on your device. Point Password Store to that location.
