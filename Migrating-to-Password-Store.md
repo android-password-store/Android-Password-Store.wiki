@@ -8,16 +8,35 @@ I'm working on this as you look at it. You might want to come back later.
 
 ## What password managers can I migrate from?
 pass' storage convention is stupid simple. So, with a bit of thought & scripting knowledge, probably anything you can export your data from. That said, pass provides scripts to convert the following password manager's data:
-* 1Password [homepage](https://1password.com/) [exporting](https://support.1password.com/export/)
-* FPM [homepage](http://fpm.sourceforge.net/) ¿FPM2? [homepage](http://als.regnet.cz/fpm2/)
-* KedPM [homepage](http://kedpm.sourceforge.net/) exporting [KedPM's README](http://kedpm.sourceforge.net/README.html) & [this random note](https://sourceforge.net/p/kedpm/discussion/298813/thread/d4de2aaf/?limit=25#2b29)
-* KeyPass2 [homepage](http://keepass.info/) [exporting](http://keepass.info/help/base/importexport.html)
-* KWallet [homepage](https://utils.kde.org/projects/kwalletmanager/) [exporting](https://docs.kde.org/stable5/en/kdeutils/kwallet5/kwalletmanager5.html#idp70280384)
-* LastPass [homepage](https://lastpass.com/) [exporting](https://lastpass.com/support.php?cmd=showfaq&id=1206)
-* password-exporter [homepage](https://addons.mozilla.org/en-US/firefox/addon/password-exporter/)
-* pwsafe [homepage](https://pwsafe.org/) [exporting](https://en.wikipedia.org/wiki/Password_Safe#Import_and_export)
-* revelation [homepage](https://revelation.olasagasti.info/)
-* roboform [homepage](http://www.roboform.com/)
+* 1Password
+    - Homepage: https://1password.com/
+    - Exporting: https://support.1password.com/export/
+* FPM
+    - Homepage: http://fpm.sourceforge.net/
+    - ¿FPM2? Homepage: http://als.regnet.cz/fpm2/
+* Password Gorilla
+    - Homepage: https://github.com/zdia/gorilla/wiki
+* KedPM
+    - Homepage: http://kedpm.sourceforge.net/
+    - Exporting: see [KedPM's README](http://kedpm.sourceforge.net/README.html) & [this random note](https://sourceforge.net/p/kedpm/discussion/298813/thread/d4de2aaf/?limit=25#2b29).
+* KeyPass2
+    - Homepage: http://keepass.info/
+    - Exporting: http://keepass.info/help/base/importexport.html
+* KWallet
+    - Homepage: https://utils.kde.org/projects/kwalletmanager/
+    - Exporting: https://docs.kde.org/stable5/en/kdeutils/kwallet5/kwalletmanager5.html#idp70280384
+* LastPass
+    - Homepage: https://lastpass.com/
+    - Exporting: https://lastpass.com/support.php?cmd=showfaq&id=1206
+* password-exporter
+    - Homepage: https://addons.mozilla.org/en-US/firefox/addon/password-exporter/
+* pwsafe
+    - Homepage: https://pwsafe.org/
+    - Exporting: https://en.wikipedia.org/wiki/Password_Safe#Import_and_export
+* revelation
+    - Homepage: https://revelation.olasagasti.info/
+* roboform
+    - Homepage: http://www.roboform.com/
 
 ## Get on with it!
 To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. All the documentation on how to migrate to Password Store, or pass, already exists. You can find it on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
