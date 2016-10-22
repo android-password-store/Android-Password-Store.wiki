@@ -11,32 +11,51 @@ pass' storage convention is stupid simple. So, with a bit of thought & scripting
 * 1Password
     - Homepage: https://1password.com/
     - Exporting: https://support.1password.com/export/
+    - Conversion notes: Supports comma and tab delimited text files, as well as logins (but not other items) stored in the 1Password Interchange File (1PIF) format.
 * FPM
     - Homepage: http://fpm.sourceforge.net/
     - ¿FPM2? Homepage: http://als.regnet.cz/fpm2/
+    - Exporting: Is possible, but I can't find any specific instructions...
+    - Conversion notes: Converts from XML format.
 * Password Gorilla
     - Homepage: https://github.com/zdia/gorilla/wiki
+    - Exporting: Is possible, but I can't find any specific instructions...
+    - Conversion notes: Converts from CSV format.
 * KedPM
     - Homepage: http://kedpm.sourceforge.net/
     - Exporting: see [KedPM's README](http://kedpm.sourceforge.net/README.html) & [this random note](https://sourceforge.net/p/kedpm/discussion/298813/thread/d4de2aaf/?limit=25#2b29).
-* KeyPass2
+    - Conversion notes: Not clear, but appears to work with ': ' separated value files?
+* KeyPass(2)
     - Homepage: http://keepass.info/
     - Exporting: http://keepass.info/help/base/importexport.html
+    - Conversion notes: There are three scripts, select the right one from below.
+        * [keepass2csv2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepass2csv2pass.py): KeePassX 2+ on Mac allows export to CSV. The CSV contains the following headers:  "Group","Title","Username","Password","URL","Notes" 
+        * [keepass2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepass2pass.py): For XML export from KeyPass
+        * [keepassx2pass.py](https://git.zx2c4.com/password-store/tree/contrib/importers/keepassx2pass.py): For XML export from KeyPassX [(homepage)](https://www.keepassx.org/).
 * KWallet
     - Homepage: https://utils.kde.org/projects/kwalletmanager/
     - Exporting: https://docs.kde.org/stable5/en/kdeutils/kwallet5/kwalletmanager5.html#idp70280384
+    - Conversion notes: Converts from XML format.
 * LastPass
     - Homepage: https://lastpass.com/
     - Exporting: https://lastpass.com/support.php?cmd=showfaq&id=1206
+    - Conversion notes: Converts from CSV format. Script contains instructions to follow the steps in item #3 from the above Exporting guide. I recommend using the steps from #1, and choosing the "LastPass CSV File" format.
 * password-exporter
     - Homepage: https://addons.mozilla.org/en-US/firefox/addon/password-exporter/
-* pwsafe
+    - Exporting: See homepage.
+    - Conversion notes: Converts from Password Exporter format 1.1 CSV files.
+* Password Safe (pwsafe)
     - Homepage: https://pwsafe.org/
     - Exporting: https://en.wikipedia.org/wiki/Password_Safe#Import_and_export
-* revelation
+    - Conversion notes: Converts from TAB separated value format.
+* Revelation
     - Homepage: https://revelation.olasagasti.info/
+    - Exporting: UNCONFIRMED -> Conversion script appears to operate on the original data store. <- UNCONFIRMED
+    - Conversion notes: UNCONFIRMED -> Conversion script appears to operate on the original data store. <- UNCONFIRMED
 * roboform
     - Homepage: http://www.roboform.com/
+    - Exporting: Save roboform print lists (like File > Print lists > Logins) to ~/roboform_print_lists.
+    - Conversion notes: Run import: ./roboform2pass.rb ~/roboform_print_lists
 
 ## Get on with it!
 To really drive home the point, you aren't going to migrate to Password Store, you're going to migrate to pass. All the documentation on how to migrate to Password Store, or pass, already exists. You can find it on pass' [homepage](https://www.passwordstore.org/). Go there for specific instructions.
