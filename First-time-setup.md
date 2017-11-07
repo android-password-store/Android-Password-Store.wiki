@@ -3,7 +3,7 @@ This is a walkthrough of the options you will be presented with the first time y
 - **Use local directory** _(was named **Create new** in previous versions)_:
   Use this option to create a new password store on your phone or to use an existing one that was already synchronised.
 
-- **Clone from server** _(was named **Clone existing** in previous verions)_: 
+- **Clone from server** _(was named **Clone existing** in previous versions)_: 
   Use this option to clone a store from a remote server
 
 Regardless of which of the above you pick you will be asked for the repository location:
