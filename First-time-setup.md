@@ -12,7 +12,7 @@ Regardless of which of the above you pick you will be asked for the repository l
 
 **Hidden (preferred)** – put the password store in the app’s private folder located on your device’s internal storage http://developer.android.com/guide/topics/data/data-storage.html#filesInternal. This folder is not viewable unless you are rooted
 
-If you selected ‘Clone existing’ at the first step you will be asked for repository information. As you fill it in make sure the resulting URL looks right.
+If you selected ‘Clone from server’ at the first step you will be asked for repository information. As you fill it in, make sure the resulting URL looks right.
 
 If you then select ssh-key for your authentication mode you will be prompted to either import your private key or generate a key pair.
 
