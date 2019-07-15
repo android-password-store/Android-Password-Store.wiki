@@ -10,7 +10,7 @@ Generate a ssh key for your git repo
 ### From a terminal
 - Generate the private and public key:
 ```
-ssh-keygen -C droid_phone -b 2048 -t rsa -f /tmp/id_rsa_droid
+ssh-keygen -C droid_phone -b 2048 -t rsa -m PEM -f /tmp/id_rsa_droid
 ```
 - Copy the public key `/tmp/id_rsa_droid.pub` on your ssh server and add in to the `~/.ssh/authorized_keys` file:
 ```
