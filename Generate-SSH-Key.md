@@ -18,7 +18,7 @@ cat id_rsa_droid.pub >> ~/.ssh/authorized_keys
 ```
 - Copy the private key `/tmp/id_rsa_droid`to your phone and import it in your Password Store app through the settings.
 
-### From OpenKeychain (coming soon)
+### From OpenKeychain
 - Generate or import a GPG key as normal in OpenKeychain
 - Check if there is already an authentication sub-key by opening the relevant key, then navigating to the "Advanced" menu > "Subkeys" tab. The icon for authentication looks like an ID card.
 - If necessary, generate a new authentication subkey by clicking the "Edit" (pencil) button > "Add" (blue plus), and selecting "Authentication" for the usage. Click "OK" then "Save" (in the top right) if everything looks good.
