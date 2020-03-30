@@ -34,7 +34,9 @@ pass git push origin master
 ```
 
 
-## Generate a set of OpenSSH keys. Unfortunately, Jsch doesn't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
+## Generate a set of OpenSSH keys
+
+Unfortunately, Password Store can't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
 
 ```
 $ ssh-keygen -t rsa -b 4096
@@ -85,11 +87,20 @@ Select `Clone from server` in the setup screen, then fill in the entries as give
 
 ## Import the SSH key in Password Store
 
-Push the SSH key to your device using the commands below, then delete it from your phone once imported. ADB can be found in the `android-tools-adb` package in Ubuntu and similarly named ones in other Linux distributions. Ensure your device is not connected in `Charge only` mode and that USB debugging is enabled (searching around will give you millions of results on how to do that).
+Push the SSH key to your device using the commands below. ADB can be found in the `android-tools-adb` package in Ubuntu and similarly named ones in other Linux distributions. Ensure your device is not connected in `Charge only` mode and that USB debugging is enabled (searching around will give you millions of results on how to do that).
 
 ```
 $ adb push pass_store /sdcard/
 $ adb shell chmod 644 /sdcard/pass_store
 ```
 
+Open up Password Store, go to settings, then click `Import SSH key` and select `pass_store` from the root of your internal storage. Once done, delete the file from your device using a file manager application or this command in your computer.
+
+```
+$ adb shell rm /sdcard/pass_store
+```
+
+
 ## Clone!
+
+Select clone from the server config page and in a few seconds you should be greeted with a list of your passwords.
