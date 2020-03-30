@@ -1,11 +1,40 @@
 Git is flexible in the way that all installations are both clients as well as servers and thus we can simply clone repositories present on a local network or filesystem as we from a remote server like a Git hosting service. To setup a local PC so that it can be accessed by Password Store, you'll need the following things installed, available from any of the many package managers across different operating systems and Linux flavors.
 
 - OpenSSH
-- Git (duh)
+- Git
+- GnuPG
 
 ## Steps
 
-1. Generate a set of OpenSSH keys. Unfortunately, Jsch doesn't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
+## Generate a gpg key
+```
+gpg2 --full-gen-key
+```
+
+## Install pass
+
+Download it from [this website](https://www.passwordstore.org)
+
+## Initialize pass
+
+```
+pass init my-email@gmail.com
+```
+
+## Setup git
+
+Setup both `pass` as well as a `git` repository that will be used by Password Store.
+
+```
+sudo apt-get install openssh-client openssh-server
+git init --bare ~/pass-repo
+pass git init
+pass git remote add origin ssh://oren@localhost:/home/oren/pass-repo
+pass git push origin master
+```
+
+
+## Generate a set of OpenSSH keys. Unfortunately, Jsch doesn't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
 
 ```
 $ ssh-keygen -t rsa -b 4096
@@ -34,20 +63,17 @@ $ ls
 pass_store pass_store.pub
 ```
 
-2. Make your local computer trust this keypair. Place the public part of the keypair in OpenSSH's `authorized_keys` file so that you can connect to the computer with this key.
+## Authorize the SSH key
+
+Place the public part of the keypair in OpenSSH's `authorized_keys` file so that you can connect to the computer with this key.
 
 ```
-$ echo pass_store.pub >> ~/.ssh/authorized_keys
+$ cat pass_store.pub >> ~/.ssh/authorized_keys
 ```
 
-3. Import the SSH key in Password Store, then delete it from your phone.
+## Set the server config in Password Store
 
-```
-$ adb push pass_store /sdcard/
-$ adb shell chmod 644 /sdcard/pass_store
-```
-
-4. Set the server config in Password Store.
+Select `Clone from server` in the setup screen, then fill in the entries as given below.
 
 | Field | Value |
 |--|--|
@@ -57,4 +83,13 @@ $ adb shell chmod 644 /sdcard/pass_store
 | Repo path | location of git repo relative to your home directory |
 | Authentication mode | SSH key |
 
-5. Clone!
+## Import the SSH key in Password Store
+
+Push the SSH key to your device using the commands below, then delete it from your phone once imported. ADB can be found in the `android-tools-adb` package in Ubuntu and similarly named ones in other Linux distributions. Ensure your device is not connected in `Charge only` mode and that USB debugging is enabled (searching around will give you millions of results on how to do that).
+
+```
+$ adb push pass_store /sdcard/
+$ adb shell chmod 644 /sdcard/pass_store
+```
+
+## Clone!
