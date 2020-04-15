@@ -8,7 +8,9 @@ This is a walkthrough of the options you will be presented with the first time y
 
 Regardless of which of the above you pick you will be asked for the repository location:
 
-**SD-card** – put the password store in a folder you specify. You should select this if you use a third-party git client or any file synchronisation software (e.g. Google Drive, Dropbox, bittorrent sync, syncthing... etc) to keep a particular folder on your device synchronised.
+**SD-card** – put the password store in a folder you specify. You should select this if you use a third-party git client or any file synchronisation software (e.g. Nextcloud, Google Drive, Dropbox, bittorrent sync, syncthing... etc) to keep a particular folder on your device synchronised. Select this folder using your system's file tree, not through your synchronisation sotware interface.
+
+![screenshot, android 9, lineageOS, select folder](https://i.imgur.com/cmDuYkp.png)
 
 **Hidden (preferred)** – put the password store in the app’s private folder located on your device’s internal storage http://developer.android.com/guide/topics/data/data-storage.html#filesInternal. This folder is not viewable unless you are rooted
 
