@@ -1,5 +1,3 @@
-# Frequently Asked Questions
-
 ## I get a "Permission Denied" error when trying to import my ssh-key, why?
 
 SSH keys are usually created with permissions set to `600` , meaning that only the creator of this key has the right to read from it. The application needs a read access, at least
