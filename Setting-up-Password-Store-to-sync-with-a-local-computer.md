@@ -39,7 +39,7 @@ pass git push origin master
 Unfortunately, Password Store can't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
 
 ```bash
-$ ssh-keygen -t rsa -b 4096
+$ ssh-keygen -m PEM -t rsa -b 4096
 Generating public/private rsa key pair.
 Enter file in which to save the key (/home/msfjarvis/.ssh/id_rsa): pass_store
 Enter passphrase (empty for no passphrase):
