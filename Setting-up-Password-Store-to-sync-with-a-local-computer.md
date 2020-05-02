@@ -82,7 +82,7 @@ Select `Clone from server` in the setup screen, then fill in the entries as give
 | Username            | your username on the computer                             |
 | Server URL          | local IP of the computer. Generally starts with 192.168.0 |
 | Port                | 22 by default, depends on your OpenSSH configuration      |
-| Repo path           | location of git repo relative to your home directory      |
+| Repo path           | absolute location of the git repo                         |
 | Authentication mode | SSH key                                                   |
 
 ## Import the SSH key in Password Store
