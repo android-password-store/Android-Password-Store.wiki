@@ -36,31 +36,30 @@ pass git push origin master
 
 ## Generate a set of OpenSSH keys
 
-Unfortunately, Password Store can't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
+~~Unfortunately, Password Store can't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher.~~ **Starting with version 1.10.0, you can now use ED25519 keys as well**. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
 
 ```bash
-$ ssh-keygen -m PEM -t rsa -b 4096
-Generating public/private rsa key pair.
-Enter file in which to save the key (/home/msfjarvis/.ssh/id_rsa): pass_store
-Enter passphrase (empty for no passphrase):
-Enter same passphrase again:
-Your identification has been saved in pass_store.
-Your public key has been saved in pass_store.pub.
+$ ssh-keygen -m PEM -t ed25519
+Generating public/private ed25519 key pair.
+Enter file in which to save the key (/home/oren/.ssh/id_ed25519): pass_store
+Enter passphrase (empty for no passphrase): 
+Enter same passphrase again: 
+Your identification has been saved in pass_store
+Your public key has been saved in pass_store.pub
 The key fingerprint is:
-SHA256:C5+Ypk1/tCiBZM8QaSGArJmakMCHcdtVHeDSMct/Whw msfjarvis@ryzenbox
+SHA256:uA3CRn+8VhmKcnesa3JnYV3K4gQ+rqlJrVSGylrlJ8I oren@localhost
 The key's randomart image is:
-+---[RSA 4096]----+
-|=o+..o ..=o..    |
-|o+.o* . + +.     |
-|o+.o o . =   E   |
-|*   +   . . . .  |
-|o. o =. S  . +   |
-|o   . += o. +    |
-|      =.+o o     |
-|     =... o      |
-|    . ....       |
++--[ED25519 256]--+
+|                 |
+|                 |
+|    .     .      |
+|   o o +.o o  .  |
+|    B O.S.=o o   |
+| o = B *o== +    |
+|  E = +.== o     |
+| o + =.o+.+      |
+|.   +.o=.o       |
 +----[SHA256]-----+
-
 $ ls
 pass_store pass_store.pub
 ```
