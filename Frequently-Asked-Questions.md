@@ -9,7 +9,9 @@ In OpenKeyChain **(under the left drawer) Apps > Password Store > Accounts > (se
 
 ## OpenKeyChain's password prompt doesn't show up when I tap on my passwords
 
-Be sure to disable battery optimisation for OpenKeychain in your device's settings and make sure there is no task killer running.
+Be sure to disable battery optimisation for OpenKeychain in your device's settings and make sure there is no task killer running. 
+
+OpenKeychain also requires the **Display pop-up windows while running in the background** permission on some phones, in order to display the necessary dialog boxes (Xiaomi phones running MIUI are a particularly significant group). See https://github.com/android-password-store/Android-Password-Store/issues/518 for details.
 
 ## Is my repository safe as a public repo
 
