@@ -13,7 +13,7 @@
 - Generate the private and public key:
 
 ```bash
-ssh-keygen -C droid_phone -b 4096 -t rsa -m PEM -f /tmp/id_rsa_droid
+ssh-keygen -t rsa -b 3072 -C "Android Password Store" -f /tmp/id_rsa_droid
 ```
 
 - Copy the public key `/tmp/id_rsa_droid.pub` on your ssh server and add in to the `~/.ssh/authorized_keys` file:
