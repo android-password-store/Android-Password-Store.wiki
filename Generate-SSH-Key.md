@@ -2,11 +2,15 @@
 
 ## From the application
 
-- Go to **Settings** > **Generate SSH key pair**
-- Select the key size (length)
-- Set the passphrase (optional) and a comment (optional)
-- Press **Generate**
-- Press **Copy** to copy the public key and add it to your ssh server
+We recommend you generate an SSH key right in the app, which ensures that the private key is stored in your device's secure key storage facility (the Android KeyStore or StrongBox, if supported).
+
+- You are given the option to generate a key automatically as part of the onboarding flow, alternatively go to **Settings** > **Generate SSH key pair**
+- Select the key type (you can keep the default unless you need to connect to really old servers)
+- Choose whether or not to protect your SSH key with your screen lock:
+  - With protection enabled, you will be asked to confirm your screen lock credentials/biometrics on every sync operation. Your SSH key will become invalid if you ever disable your screen lock.
+  - Without screen lock protection, your SSH key can be used freely by anyone with physical access to your device, but (depending on your phone's capabilities) will still be extremely hard to extract from it.
+- Tap **Generate**
+- Tap **Share** to copy or send the public key and add it to your ssh server's `.ssh/authorized_keys`.
 
 ## From a terminal
 
