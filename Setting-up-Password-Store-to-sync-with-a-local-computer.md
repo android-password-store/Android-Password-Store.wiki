@@ -34,71 +34,24 @@ pass git remote add origin ssh://oren@localhost:/home/oren/pass-repo
 pass git push origin master
 ```
 
-## Generate a set of OpenSSH keys
-
-~~Unfortunately, Password Store can't support many new key ciphers so we're stuck with 4096-bit RSA as the strongest supported cipher.~~ **Starting with version 1.10.0, you can now use ED25519 keys as well**. Don't save these keys in your ~/.ssh directory, since we do not want the PC to use this when authenticating with other servers, it just needs to authorize this pair to connect to it.
-
-```bash
-$ ssh-keygen -m PEM -t ed25519
-Generating public/private ed25519 key pair.
-Enter file in which to save the key (/home/oren/.ssh/id_ed25519): pass_store
-Enter passphrase (empty for no passphrase): 
-Enter same passphrase again: 
-Your identification has been saved in pass_store
-Your public key has been saved in pass_store.pub
-The key fingerprint is:
-SHA256:uA3CRn+8VhmKcnesa3JnYV3K4gQ+rqlJrVSGylrlJ8I oren@localhost
-The key's randomart image is:
-+--[ED25519 256]--+
-|                 |
-|                 |
-|    .     .      |
-|   o o +.o o  .  |
-|    B O.S.=o o   |
-| o = B *o== +    |
-|  E = +.== o     |
-| o + =.o+.+      |
-|.   +.o=.o       |
-+----[SHA256]-----+
-$ ls
-pass_store pass_store.pub
-```
-
-## Authorize the SSH key
-
-Place the public part of the keypair in OpenSSH's `authorized_keys` file so that you can connect to the computer with this key.
-
-```bash
-cat pass_store.pub >> ~/.ssh/authorized_keys
-```
-
 ## Set the server config in Password Store
 
-Select `Clone from server` in the setup screen, then fill in the entries as given below.
+Select `Clone remote repo` on the setup screen, then enter the remote repository URL in one of the following forms:
 
-| Field               | Value                                                     |
-| ------------------- | --------------------------------------------------------- |
-| Username            | your username on the computer                             |
-| Server URL          | local IP of the computer. Generally starts with 192.168.0 |
-| Port                | 22 by default, depends on your OpenSSH configuration      |
-| Repo path           | absolute location of the git repo                         |
-| Authentication mode | SSH key                                                   |
+* `https://username@example.com/android-password-store/pass-test` (to connect anonymously via HTTPS)
 
-## Import the SSH key in Password Store
+* `https://username@example.com/android-password-store/pass-test` (to connect with username & password via HTTPS)
 
-Push the SSH key to your device using the commands below. ADB can be found in the `android-tools-adb` package in Ubuntu and similarly named ones in other Linux distributions. Ensure your device is not connected in `Charge only` mode and that USB debugging is enabled (searching around will give you millions of results on how to do that).
+* `username@example.com:android-password-store/pass-test` (to connect via SSH on the standard port 22; `username` is usually `git` with GitHub, Gitlab and the likes)
 
-```bash
-adb push pass_store /sdcard/
-adb shell chmod 644 /sdcard/pass_store
-```
+* `ssh://username@example.com:12345/android-password-store/pass-test` (to connect via SSH on the custom port 12345; uses absolute paths instead of relative paths to locate the repository on the server)
 
-Open up Password Store, go to settings, then click `Import SSH key` and select `pass_store` from the root of your internal storage. Once done, delete the file from your device using a file manager application or this command in your computer.
+If you want to use an SSH public key to authenticate to the server, select either `SSH key` to keep one within Password Store or `OpenKeychain` to use an existing authentication subkey in OpenKeychain. Otherwise, keep the default selection of `Password`.
 
-```bash
-adb shell rm /sdcard/pass_store
-```
+## Generate and authorize an SSH key in Password Store
+
+Follow the steps over at [Generate SSH key](https://github.com/android-password-store/Android-Password-Store/wiki/Generate-SSH-Key).
 
 ## Clone
 
-Select clone from the server config page and in a few seconds you should be greeted with a list of your passwords.
+Tap `Clone` on the server config page. You will either be asked to provide your password or to [generate an SSH key](https://github.com/android-password-store/Android-Password-Store/wiki/Generate-SSH-Key). Afterwards, you should be greeted by your list of passwords.
