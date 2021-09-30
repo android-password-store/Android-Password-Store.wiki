@@ -1,4 +1,4 @@
 # Install pass on your laptop and Android
 
-* [Download and install on your laptop](https://linkify.me/6StPYUm)
-* [Download for your Android](https://linkify.me/90u4fVM)
+* [Download and install on your laptop](https://www.passwordstore.org)
+* [Download for your Android](https://play.google.com/store/apps/details?id=dev.msfjarvis.aps)
