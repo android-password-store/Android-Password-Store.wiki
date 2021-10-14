@@ -8,4 +8,6 @@
 gpg --export-secret-key [the_id] > keys.asc
 ```
 
+* Transfer the key to your device
+
 * Import it in [OpenKeychain](https://github.com/open-keychain/open-keychain).
